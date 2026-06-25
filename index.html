@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSc CSIT Entrance Mock · TU IOST</title>
+<style>
+  :root{
+    --navy:#0c2340;
+    --navy-soft:#17355e;
+    --paper:#f6f3ea;
+    --paper-dark:#e9e2cc;
+    --red:#a32638;
+    --green:#246b4a;
+    --gold:#a9802f;
+    --ink:#221f1a;
+    --ink-muted:#83795f;
+    --line: rgba(34,31,26,0.18);
+  }
+  *{box-sizing:border-box;}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;} }
+
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family: Georgia, 'Times New Roman', serif; -webkit-font-smoothing:antialiased; }
+  .mono{ font-family:'SFMono-Regular', Consolas, Menlo, monospace; letter-spacing:0.02em; }
+  .sans{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+
+  .screen{ display:none; min-height:100vh; }
+  .screen.active{ display:block; }
+
+  /* ===== COVER ===== */
+  #cover{ display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
+  .notice{
+    background:#fffdf8; width:100%; max-width:660px; border:1px solid var(--line);
+    box-shadow: 0 1px 0 var(--line), 0 30px 60px -20px rgba(12,35,64,0.25);
+    position:relative; animation: cardIn 0.7s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes cardIn{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
+  .notice::before{ content:""; position:absolute; inset:9px; border:1px solid rgba(12,35,64,0.18); pointer-events:none; }
+
+  .notice-head{ text-align:center; padding:26px 30px 18px; border-bottom:3px double var(--navy); }
+  .notice-head .crest{ width:46px; height:46px; border-radius:50%; background:var(--navy); color:var(--paper); display:flex; align-items:center; justify-content:center; margin:0 auto 10px; font-family:'SFMono-Regular',monospace; font-size:11px; font-weight:700; letter-spacing:0.05em; }
+  .notice-head .uni{ font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink-muted); margin:0 0 4px; }
+  .notice-head h1{ margin:0 0 4px; font-size:23px; line-height:1.3; color:var(--navy); }
+  .notice-head .sub{ font-size:12.5px; color:var(--ink-muted); letter-spacing:0.04em; }
+
+  .notice-body{ padding:24px 30px 28px; }
+  .notice-body p.lede{ margin:0 0 20px; font-size:14.5px; line-height:1.65; color:#3a3327; }
+
+  .set-row{ display:flex; align-items:center; justify-content:space-between; border:1px solid var(--gold); background:#fbf3e2; padding:10px 16px; margin-bottom:20px; border-radius:2px; }
+  .set-row .lbl{ font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); font-family:'SFMono-Regular',monospace; }
+  .set-row .setval{ font-family:'SFMono-Regular',monospace; font-size:18px; font-weight:700; color:var(--navy); }
+
+  .section-grid{ display:grid; grid-template-columns: repeat(5,1fr); border:1px solid var(--line); margin-bottom:20px; }
+  .section-grid .cell{ padding:12px 5px; text-align:center; border-right:1px solid var(--line); }
+  .section-grid .cell:last-child{ border-right:none; }
+  .section-grid .cell .num{ display:block; font-family:'SFMono-Regular',monospace; font-size:19px; font-weight:700; color:var(--navy); }
+  .section-grid .cell .lbl{ display:block; font-size:10px; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-muted); margin-top:3px; font-family:-apple-system,sans-serif; }
+
+  .meta-row{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-family:'SFMono-Regular',monospace; font-size:12px; color:var(--ink-muted); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:12px 2px; margin-bottom:22px; }
+  .meta-row b{ color:var(--ink); }
+
+  .rules{ font-size:13px; line-height:1.7; color:#4a4334; margin:0 0 24px; padding-left:18px; }
+  .rules li{ margin-bottom:4px; }
+  .rules b{ color:var(--red); }
+
+  .start-btn{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:16px; border:none; cursor:pointer; background:var(--navy); color:#fff; font-family:'SFMono-Regular',monospace; font-size:13.5px; letter-spacing:0.07em; text-transform:uppercase; border-radius:2px; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .start-btn:hover{ transform: translateY(-2px); box-shadow:0 10px 24px -8px rgba(12,35,64,0.55); }
+  .start-btn:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; }
+
+  /* ===== EXAM ===== */
+  #exam{ padding-bottom:90px; }
+  .topbar{ position:sticky; top:0; z-index:30; background:var(--navy); color:var(--paper); display:flex; align-items:center; justify-content:space-between; padding:12px 20px; gap:16px; border-bottom:3px solid var(--gold); }
+  .topbar .brand{ display:flex; align-items:center; gap:10px; }
+  .topbar .brand .dot{ width:8px; height:8px; border-radius:50%; background:var(--red); animation:pulse 1.6s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+  .topbar .brand b{ font-family:'SFMono-Regular',monospace; font-size:12.5px; letter-spacing:0.08em; }
+  .topbar .setbadge{ font-family:'SFMono-Regular',monospace; font-size:11px; color:var(--gold); border:1px solid var(--gold); padding:2px 7px; border-radius:2px; margin-left:8px; }
+  .timer-box{ font-family:'SFMono-Regular',monospace; font-size:20px; font-weight:700; background:rgba(255,255,255,0.08); padding:6px 16px; border-radius:3px; border:1px solid rgba(255,255,255,0.18); min-width:108px; text-align:center; }
+  .timer-box.low{ background:rgba(163,38,56,0.3); border-color:var(--red); color:#ffd9d9; animation:flash 1s infinite; }
+  @keyframes flash{ 0%,100%{opacity:1;} 50%{opacity:0.55;} }
+  .submit-btn{ font-family:'SFMono-Regular',monospace; font-size:12px; letter-spacing:0.05em; text-transform:uppercase; background:var(--paper); color:var(--navy); border:none; padding:9px 16px; border-radius:3px; cursor:pointer; }
+  .submit-btn:hover{ background:#fff; }
+
+  .exam-layout{ max-width:1080px; margin:0 auto; padding:22px 20px 0; display:grid; grid-template-columns: 1fr 270px; gap:22px; }
+  .qcard{ background:#fffdf8; border:1px solid var(--line); border-radius:3px; padding:26px 28px; box-shadow:0 1px 0 var(--line); }
+  .qcard .subject-tag{ display:inline-block; font-family:'SFMono-Regular',monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:#fff; background:var(--navy); padding:4px 9px; border-radius:2px; margin-bottom:14px; }
+  .qcard .qnum{ font-family:'SFMono-Regular',monospace; color:var(--ink-muted); font-size:12.5px; margin-bottom:8px; }
+  .qcard .qtext{ font-size:17.5px; line-height:1.55; margin:0 0 22px; color:var(--ink); }
+
+  .options{ display:flex; flex-direction:column; gap:10px; margin-bottom:8px; }
+  .option{ display:flex; align-items:center; gap:14px; padding:12px 14px; border:1px solid var(--line); border-radius:3px; cursor:pointer; background:var(--paper); transition: border-color .12s, background .12s; }
+  .option:hover{ border-color:var(--navy); }
+  .option .bubble{ flex:0 0 26px; width:26px; height:26px; border-radius:50%; border:2px solid var(--ink-muted); display:flex; align-items:center; justify-content:center; font-family:'SFMono-Regular',monospace; font-size:12px; color:var(--ink-muted); background:#fff; transition: all .12s; }
+  .option .otext{ font-size:15px; font-family:-apple-system,sans-serif; color:#3a3327; }
+  .option.selected{ border-color:var(--navy); background:#eef0f4; }
+  .option.selected .bubble{ background:var(--navy); border-color:var(--navy); color:#fff; }
+
+  .navrow{ display:flex; justify-content:space-between; margin-top:22px; }
+  .navbtn{ font-family:'SFMono-Regular',monospace; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; padding:10px 18px; border-radius:3px; border:1px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer; }
+  .navbtn.primary{ background:var(--navy); color:#fff; }
+  .navbtn:disabled{ opacity:0.35; cursor:not-allowed; }
+  .navbtn:focus-visible, .option:focus-visible, .gridbtn:focus-visible{ outline:3px solid var(--navy); outline-offset:2px; }
+
+  .omr{ background:#fffdf8; border:1px solid var(--line); border-radius:3px; padding:18px; align-self:start; position:sticky; top:90px; max-height:calc(100vh - 110px); overflow-y:auto; }
+  .omr h3{ margin:0 0 4px; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-muted); font-family:'SFMono-Regular',monospace; }
+  .omr .progress-line{ font-family:'SFMono-Regular',monospace; font-size:12px; color:var(--navy); margin-bottom:14px; }
+  .omr .subject-block{ margin-bottom:14px; }
+  .omr .subject-block .stitle{ font-size:10px; letter-spacing:0.05em; text-transform:uppercase; color:var(--ink-muted); margin-bottom:6px; font-family:-apple-system,sans-serif; }
+  .gridwrap{ display:grid; grid-template-columns: repeat(5, 1fr); gap:5px; }
+  .gridbtn{ width:100%; aspect-ratio:1; border-radius:3px; border:1px solid var(--line); font-family:'SFMono-Regular',monospace; font-size:10px; background:var(--paper); color:var(--ink-muted); cursor:pointer; }
+  .gridbtn.answered{ background:var(--navy); color:#fff; border-color:var(--navy); }
+  .gridbtn.current{ box-shadow:0 0 0 2px var(--red) inset; font-weight:700; color:var(--ink); }
+  .gridbtn.answered.current{ color:#fff; }
+  .legend{ display:flex; gap:14px; margin-top:14px; font-size:10px; color:var(--ink-muted); font-family:-apple-system,sans-serif; }
+  .legend span{ display:flex; align-items:center; gap:5px; }
+  .legend i{ width:10px; height:10px; border-radius:2px; display:inline-block; }
+
+  /* ===== RESULT ===== */
+  #result{ display:flex; justify-content:center; padding:40px 20px 60px; }
+  .scorecard{ max-width:680px; width:100%; background:#fffdf8; border:1px solid var(--line); box-shadow:0 30px 60px -20px rgba(12,35,64,0.2); animation: cardIn 0.6s cubic-bezier(.16,1,.3,1) both; }
+  .scorecard .sc-head{ background:var(--navy); color:var(--paper); padding:26px 30px; text-align:center; border-bottom:3px solid var(--gold); }
+  .scorecard .sc-head .eyebrow{ font-family:'SFMono-Regular',monospace; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; opacity:0.7; margin:0 0 10px; }
+  .scorecard .bigscore{ font-family:'SFMono-Regular',monospace; font-size:52px; font-weight:700; line-height:1; }
+  .scorecard .bigscore span{ font-size:21px; opacity:0.6; }
+  .scorecard .pass-pill{ display:inline-block; margin-top:10px; padding:5px 14px; border-radius:20px; font-family:'SFMono-Regular',monospace; font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; }
+  .pass-pill.pass{ background:rgba(36,107,74,0.25); color:#bdf0d3; border:1px solid var(--green); }
+  .pass-pill.fail{ background:rgba(163,38,56,0.25); color:#ffd9d9; border:1px solid var(--red); }
+  .scorecard .verdict{ margin-top:10px; font-size:13.5px; opacity:0.85; }
+  .sc-body{ padding:26px 30px 30px; }
+  table.breakup{ width:100%; border-collapse:collapse; margin-bottom:22px; font-family:-apple-system,sans-serif; }
+  table.breakup th, table.breakup td{ padding:9px 6px; text-align:left; border-bottom:1px solid var(--line); font-size:13px; }
+  table.breakup th{ font-family:'SFMono-Regular',monospace; font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-muted); }
+  table.breakup td.num, table.breakup th.num{ text-align:center; }
+  table.breakup tr td:first-child{ font-weight:600; }
+  .bar-bg{ background:var(--paper-dark); border-radius:3px; height:6px; width:100%; overflow:hidden; }
+  .bar-fill{ height:100%; background:var(--green); }
+  .pass-note{ font-size:12px; color:var(--ink-muted); margin-bottom:18px; font-family:-apple-system,sans-serif; }
+  .sc-actions{ display:flex; gap:10px; }
+  .sc-actions button{ flex:1; padding:13px; border-radius:3px; cursor:pointer; font-family:'SFMono-Regular',monospace; font-size:12px; letter-spacing:0.05em; text-transform:uppercase; }
+  .sc-actions .review-btn{ background:#fff; border:1px solid var(--navy); color:var(--navy); }
+  .sc-actions .restart-btn{ background:var(--navy); border:1px solid var(--navy); color:#fff; }
+
+  .qcard.review .option{ pointer-events:none; }
+  .qcard.review .option.correct{ border-color:var(--green); background:#e9f3ee; }
+  .qcard.review .option.correct .bubble{ background:var(--green); border-color:var(--green); color:#fff; }
+  .qcard.review .option.wrong-pick{ border-color:var(--red); background:#f7e9ea; }
+  .qcard.review .option.wrong-pick .bubble{ background:var(--red); border-color:var(--red); color:#fff; }
+  .review-tag{ font-family:'SFMono-Regular',monospace; font-size:10.5px; padding:3px 8px; border-radius:2px; margin-left:8px; vertical-align:middle; }
+  .review-tag.correct{ background:#e9f3ee; color:var(--green); }
+  .review-tag.wrong{ background:#f7e9ea; color:var(--red); }
+  .review-tag.skipped{ background:var(--paper-dark); color:var(--ink-muted); }
+
+  #review-list{ max-width:780px; margin:0 auto; padding:24px 20px 60px; }
+  .review-nav{ position:sticky; top:0; background:var(--paper); padding:14px 0; z-index:20; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); margin-bottom:18px;}
+  .review-nav button{ font-family:'SFMono-Regular',monospace; font-size:11.5px; letter-spacing:0.04em; text-transform:uppercase; background:var(--navy); color:#fff; border:none; padding:9px 16px; border-radius:3px; cursor:pointer;}
+  .review-nav h2{ margin:0; font-size:14.5px; }
+  #review-list .qcard{ margin-bottom:16px; }
+
+  @media (max-width: 860px){
+    .exam-layout{ grid-template-columns: 1fr; }
+    .omr{ position:static; max-height:none; }
+    .section-grid{ grid-template-columns: repeat(3,1fr); }
+  }
+  @media (max-width: 480px){
+    .qcard{ padding:20px; }
+    .qcard .qtext{ font-size:16px; }
+    .timer-box{ font-size:15px; min-width:84px; }
+    .set-row{ flex-direction:column; align-items:flex-start; gap:4px; }
+  }
+</style>
+</head>
+<body>
+
+<section id="cover" class="screen active">
+  <div class="notice">
+    <div class="notice-head">
+      <div class="crest">TU<br>IOST</div>
+      <p class="uni">Tribhuvan University · Institute of Science &amp; Technology</p>
+      <h1>B.Sc. CSIT Entrance Examination — Mock</h1>
+      <p class="sub">Bachelor of Science in Computer Science &amp; Information Technology</p>
+    </div>
+    <div class="notice-body">
+      <p class="lede">Full-length practice paper modelled on the real TU IOST entrance test: same subject split, same duration, same pass mark. Every retake draws a fresh, randomly assembled question set — no two attempts are identical.</p>
+
+      <div class="set-row">
+        <span class="lbl">Question Set</span>
+        <span class="setval mono" id="setLabel">—</span>
+      </div>
+
+      <div class="section-grid">
+        <div class="cell"><span class="num">25</span><span class="lbl">Physics</span></div>
+        <div class="cell"><span class="num">25</span><span class="lbl">Chemistry</span></div>
+        <div class="cell"><span class="num">25</span><span class="lbl">Maths</span></div>
+        <div class="cell"><span class="num">15</span><span class="lbl">English</span></div>
+        <div class="cell"><span class="num">10</span><span class="lbl">Computer</span></div>
+      </div>
+
+      <div class="meta-row">
+        <span>TOTAL QNS: <b>100</b></span>
+        <span>DURATION: <b>2H 00M</b></span>
+        <span>PASS MARK: <b>35/100</b></span>
+      </div>
+
+      <ul class="rules">
+        <li>Each question carries <b>1 mark</b>. There is <b>no negative marking</b> — attempt every question.</li>
+        <li>The timer starts the instant you press start, and auto-submits at zero.</li>
+        <li>Use the tracker on the right to jump between questions and subjects.</li>
+        <li>Each retake regenerates a brand-new Question Set — questions, order, and options are reshuffled.</li>
+      </ul>
+
+      <button class="start-btn" id="startBtn">▶ Begin Entrance Mock — Start Timer</button>
+    </div>
+  </div>
+</section>
+
+<section id="exam" class="screen">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span><b>CSIT ENTRANCE MOCK · IN PROGRESS</b><span class="setbadge mono" id="setBadge">SET —</span></div>
+    <div class="timer-box mono" id="timerDisplay">02:00:00</div>
+    <button class="submit-btn" id="submitBtn">Submit Test</button>
+  </div>
+
+  <div class="exam-layout">
+    <div id="qcardHolder"></div>
+    <aside class="omr">
+      <h3>Answer Tracker</h3>
+      <div class="progress-line" id="progressLine">0 / 100 answered</div>
+      <div id="omrSections"></div>
+      <div class="legend">
+        <span><i style="background:var(--navy)"></i>Answered</span>
+        <span><i style="background:var(--paper); border:1px solid var(--line)"></i>Pending</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="result" class="screen">
+  <div class="scorecard">
+    <div class="sc-head">
+      <p class="eyebrow">Result · Set <span id="setLabelResult">—</span></p>
+      <div class="bigscore"><span id="scoreVal">0</span><span>/100</span></div>
+      <div id="passPill" class="pass-pill">—</div>
+      <div class="verdict" id="verdictText"></div>
+    </div>
+    <div class="sc-body">
+      <table class="breakup">
+        <thead>
+          <tr><th>Subject</th><th class="num">Correct</th><th class="num">Attempted</th><th class="num">Score</th><th style="width:90px;">Accuracy</th></tr>
+        </thead>
+        <tbody id="breakupBody"></tbody>
+      </table>
+      <p class="pass-note">Pass mark for the real TU IOST entrance is 35/100, with no negative marking — merit ties are broken first by Mathematics score, then Physics, Chemistry, English, and Computer.</p>
+      <div class="sc-actions">
+        <button class="review-btn" id="reviewBtn">Review Answers</button>
+        <button class="restart-btn" id="restartBtn">Retake — New Question Set</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviewScreen" class="screen">
+  <div id="review-list"></div>
+</section>
+
+<script>
+(function(){
+
+/* ============================================================
+   PER-SUBJECT QUESTION POOLS (much larger than needed per slot,
+   so each retake can sample a genuinely different subset)
+   Each item: [text, [4 options], correctIndex]
+   ============================================================ */
+const POOL = {
+  Physics: [
+    ["The SI unit of force is:", ["Newton","Joule","Pascal","Watt"], 0],
+    ["A body moving in a circle at constant speed has:", ["Zero acceleration","Constant velocity","Centripetal acceleration","No net force"], 2],
+    ["The work done by a force perpendicular to displacement is:", ["Maximum","Zero","Negative","Equal to force"], 1],
+    ["Which of these is a vector quantity?", ["Mass","Speed","Velocity","Temperature"], 2],
+    ["The escape velocity from Earth's surface is approximately:", ["7.9 km/s","9.8 km/s","11.2 km/s","16.5 km/s"], 2],
+    ["Ohm's law relates voltage, current and:", ["Power","Resistance","Frequency","Capacitance"], 1],
+    ["The phenomenon of light bending around obstacles is called:", ["Reflection","Refraction","Diffraction","Polarization"], 2],
+    ["Heat transfer without a medium occurs by:", ["Conduction","Convection","Radiation","Diffusion"], 2],
+    ["The unit of electric charge is:", ["Volt","Ampere","Coulomb","Ohm"], 2],
+    ["Newton's third law states that forces occur in:", ["Triplets","Pairs","Isolation","Random clusters"], 1],
+    ["The frequency of AC supply in Nepal is:", ["50 Hz","60 Hz","100 Hz","25 Hz"], 0],
+    ["A convex lens always forms a:", ["Virtual image only","Real image only","Both real and virtual images","No image"], 2],
+    ["The SI unit of power is:", ["Joule","Newton","Watt","Pascal"], 2],
+    ["Sound cannot travel through:", ["Solids","Liquids","Gases","Vacuum"], 3],
+    ["The first law of thermodynamics is a statement of:", ["Conservation of momentum","Conservation of energy","Conservation of mass","Conservation of charge"], 1],
+    ["The dimensional formula of pressure is:", ["[ML⁻¹T⁻²]","[MLT⁻²]","[ML²T⁻²]","[ML⁻²T⁻¹]"], 0],
+    ["A projectile's horizontal velocity (ignoring air resistance) remains:", ["Increasing","Decreasing","Constant","Zero"], 2],
+    ["The energy stored in a stretched spring is:", ["Kinetic energy","Potential energy","Thermal energy","Chemical energy"], 1],
+    ["Which mirror is used in vehicle headlights?", ["Plane mirror","Concave mirror","Convex mirror","Cylindrical mirror"], 1],
+    ["The SI unit of magnetic flux is:", ["Tesla","Weber","Henry","Gauss"], 1],
+    ["The momentum of an isolated system is:", ["Always increasing","Always decreasing","Conserved","Doubled"], 2],
+    ["The speed of light in vacuum is approximately:", ["3×10⁵ m/s","3×10⁶ m/s","3×10⁸ m/s","3×10¹⁰ m/s"], 2],
+    ["A transformer works on the principle of:", ["Self-induction","Mutual induction","Lenz's law only","Coulomb's law"], 1],
+    ["The bob of a simple pendulum at the mean position has maximum:", ["Potential energy","Kinetic energy","Total energy only","Zero energy"], 1],
+    ["Resistors connected in series have the same:", ["Voltage","Current","Power","Resistance"], 1],
+    ["The SI unit of electric resistance is:", ["Volt","Ohm","Ampere","Farad"], 1],
+    ["A diverging lens is also called a:", ["Convex lens","Concave lens","Plano-convex lens","Cylindrical lens"], 1],
+    ["The unit of frequency is:", ["Hertz","Newton","Joule","Watt"], 0],
+    ["Which law states current is directly proportional to potential difference at constant temperature?", ["Faraday's law","Ohm's law","Lenz's law","Coulomb's law"], 1],
+    ["The acceleration due to gravity near Earth's surface is approximately:", ["8.9 m/s²","9.8 m/s²","10.8 m/s²","6.7 m/s²"], 1],
+    ["The Doppler effect applies to:", ["Sound only","Light only","Both sound and light","Neither"], 2],
+    ["Kinetic energy of an object depends on its mass and:", ["Velocity","Volume","Density","Temperature"], 0],
+    ["The capacitance unit Farad is named after:", ["Newton","Faraday","Ohm","Ampere"], 1],
+    ["The bending of light when it passes from one medium to another is called:", ["Reflection","Refraction","Dispersion","Diffraction"], 1],
+    ["Which of these has the highest specific heat capacity?", ["Iron","Copper","Water","Aluminium"], 2]
+  ],
+  Chemistry: [
+    ["The atomic number of Carbon is:", ["6","8","12","14"], 0],
+    ["Which gas is most abundant in Earth's atmosphere?", ["Oxygen","Carbon dioxide","Nitrogen","Argon"], 2],
+    ["The pH of a neutral solution at 25°C is:", ["0","7","14","1"], 1],
+    ["Isotopes of an element differ in the number of:", ["Protons","Electrons","Neutrons","Valence electrons"], 2],
+    ["Which of the following is an alkali metal?", ["Calcium","Sodium","Aluminium","Iron"], 1],
+    ["The chemical formula of common table salt is:", ["NaOH","NaCl","KCl","CaCl₂"], 1],
+    ["A catalyst speeds up a reaction by:", ["Increasing temperature","Lowering activation energy","Increasing pressure","Adding mass"], 1],
+    ["Which bond involves the sharing of electron pairs?", ["Ionic bond","Covalent bond","Metallic bond","Hydrogen bond"], 1],
+    ["The process of converting liquid to gas is called:", ["Condensation","Sublimation","Vaporization","Fusion"], 2],
+    ["Which of these is a noble gas?", ["Nitrogen","Helium","Hydrogen","Chlorine"], 1],
+    ["The functional group -OH represents:", ["Aldehyde","Ketone","Alcohol","Carboxylic acid"], 2],
+    ["Avogadro's number is approximately:", ["6.02×10²³","3.14×10²³","9.8×10²³","1.6×10²³"], 0],
+    ["Rusting of iron is an example of:", ["Physical change","Oxidation reaction","Reduction reaction","Sublimation"], 1],
+    ["The periodic table arranges elements by increasing:", ["Mass number","Atomic number","Neutron count","Density"], 1],
+    ["Which acid is present in vinegar?", ["Citric acid","Acetic acid","Sulfuric acid","Lactic acid"], 1],
+    ["The number of electrons in a neutral atom equals its:", ["Mass number","Number of neutrons","Atomic number","Number of isotopes"], 2],
+    ["Which of these is an exothermic process?", ["Melting ice","Combustion of fuel","Evaporation of water","Photosynthesis"], 1],
+    ["The molecular formula of methane is:", ["CH₄","C₂H₆","CO₂","C₂H₂"], 0],
+    ["Which element has the chemical symbol 'Au'?", ["Silver","Aluminium","Gold","Argon"], 2],
+    ["A solution with pH less than 7 is:", ["Basic","Neutral","Acidic","Amphoteric"], 2],
+    ["The process by which plants make food is:", ["Respiration","Photosynthesis","Transpiration","Fermentation"], 1],
+    ["Which of the following is a greenhouse gas?", ["Nitrogen","Oxygen","Carbon dioxide","Helium"], 2],
+    ["The valency of oxygen in most compounds is:", ["1","2","3","4"], 1],
+    ["Which metal is liquid at room temperature?", ["Mercury","Sodium","Iron","Zinc"], 0],
+    ["The hardest naturally occurring substance is:", ["Graphite","Quartz","Diamond","Topaz"], 2],
+    ["Which of these is a strong base?", ["Acetic acid","Sodium hydroxide","Carbonic acid","Ammonium chloride"], 1],
+    ["The chemical symbol for Potassium is:", ["P","Po","K","Pt"], 2],
+    ["Which gas turns lime water milky?", ["Oxygen","Hydrogen","Carbon dioxide","Nitrogen"], 2],
+    ["An element's mass number equals the sum of:", ["Protons and electrons","Protons and neutrons","Neutrons and electrons","Protons only"], 1],
+    ["Which of these is an example of a covalent compound?", ["NaCl","Water","KCl","CaO"], 1],
+    ["Which subatomic particle has no charge?", ["Proton","Electron","Neutron","Positron"], 2],
+    ["The general formula CₙH₂ₙ₊₂ represents:", ["Alkenes","Alkanes","Alkynes","Aromatic compounds"], 1],
+    ["Which of these is used as a preservative in food?", ["Sodium chloride","Sodium benzoate","Sodium hydroxide","Sodium carbonate"], 1],
+    ["Which process separates components of a mixture based on boiling points?", ["Filtration","Distillation","Sedimentation","Crystallization"], 1]
+  ],
+  Maths: [
+    ["The value of π (pi) rounded to two decimals is:", ["3.12","3.14","3.16","3.18"], 1],
+    ["The sum of angles in a triangle is:", ["90°","180°","270°","360°"], 1],
+    ["The square root of 144 is:", ["10","11","12","14"], 2],
+    ["If x + 5 = 12, then x equals:", ["5","6","7","8"], 2],
+    ["The slope of a horizontal line is:", ["Undefined","1","0","-1"], 2],
+    ["The formula for the area of a circle is:", ["2πr","πr²","πd","2πr²"], 1],
+    ["The next prime number after 7 is:", ["8","9","10","11"], 3],
+    ["The derivative of x² with respect to x is:", ["x","2x","x²","2"], 1],
+    ["Which of these is an irrational number?", ["1/2","0.75","√2","4"], 2],
+    ["The value of sin(90°) is:", ["0","1","-1","0.5"], 1],
+    ["The LCM of 4 and 6 is:", ["10","12","18","24"], 1],
+    ["A polygon with 6 sides is called a:", ["Pentagon","Hexagon","Heptagon","Octagon"], 1],
+    ["The probability of getting a head in a fair coin toss is:", ["0","0.25","0.5","1"], 2],
+    ["If a number is divisible by both 2 and 3, it is divisible by:", ["5","6","7","9"], 1],
+    ["The determinant of a 2×2 identity matrix is:", ["0","1","2","-1"], 1],
+    ["The sum of the first 10 natural numbers is:", ["45","50","55","60"], 2],
+    ["The quadratic formula solves equations of the form:", ["ax + b = 0","ax² + bx + c = 0","ax³ = 0","a/x = b"], 1],
+    ["A right angle measures:", ["45°","60°","90°","180°"], 2],
+    ["The mean of 2, 4, 6, 8 is:", ["4","5","6","8"], 1],
+    ["log(1) in any valid base is equal to:", ["0","1","10","Undefined"], 0],
+    ["The hypotenuse is the longest side of a:", ["Equilateral triangle","Right triangle","Isosceles triangle","Scalene triangle"], 1],
+    ["The value of 0! (zero factorial) is:", ["0","1","Undefined","-1"], 1],
+    ["Two lines that never meet are called:", ["Intersecting","Perpendicular","Parallel","Skew"], 2],
+    ["The reciprocal of 5 is:", ["5","-5","1/5","0"], 2],
+    ["The integral of a constant 'k' with respect to x is:", ["k","kx + C","x + C","0"], 1],
+    ["The number of diagonals in a quadrilateral is:", ["1","2","3","4"], 1],
+    ["If sin θ = cos θ, the value of θ (in the first quadrant) is:", ["30°","45°","60°","90°"], 1],
+    ["The sum of an infinite geometric series with |r|<1 and first term a is:", ["a(1-r)","a/(1-r)","a/(1+r)","a(1+r)"], 1],
+    ["The roots of x² - 4 = 0 are:", ["±1","±2","±4","0 and 4"], 1],
+    ["The distance formula between two points uses:", ["Sine rule","Pythagoras theorem","Cosine rule","Binomial theorem"], 1],
+    ["A matrix with equal rows and columns is called:", ["Rectangular matrix","Square matrix","Diagonal matrix","Null matrix"], 1],
+    ["The median of 3, 5, 7, 9, 11 is:", ["5","7","9","6"], 1],
+    ["The value of cos(0°) is:", ["0","1","-1","Undefined"], 1],
+    ["The standard form of a linear equation in two variables is:", ["ax² + by = c","ax + by = c","ax + by² = c","a/x + b/y = c"], 1]
+  ],
+  English: [
+    ["Choose the correct synonym of 'Happy':", ["Sad","Joyful","Angry","Tired"], 1],
+    ["Choose the correct antonym of 'Brave':", ["Bold","Cowardly","Strong","Fierce"], 1],
+    ["Identify the noun in: 'The dog barked loudly.'", ["Barked","Loudly","The","Dog"], 3],
+    ["Fill in the blank: She ___ to school every day.", ["go","goes","going","gone"], 1],
+    ["Choose the correctly spelled word:", ["Recieve","Receive","Receeve","Receve"], 1],
+    ["The plural of 'Child' is:", ["Childs","Childes","Children","Childrens"], 2],
+    ["Which word is an adjective in: 'A beautiful flower bloomed.'", ["Flower","Beautiful","Bloomed","A"], 1],
+    ["Choose the correct passive voice of: 'He writes a letter.'", ["A letter is written by him.","A letter was written by him.","A letter writes him.","He is written a letter."], 0],
+    ["Identify the synonym of 'Enormous':", ["Tiny","Huge","Quick","Dull"], 1],
+    ["Choose the correct article: '___ apple a day keeps the doctor away.'", ["A","An","The","No article"], 1],
+    ["What is the past tense of 'Go'?", ["Goed","Gone","Went","Going"], 2],
+    ["Which sentence is grammatically correct?", ["He don't like tea.","He doesn't likes tea.","He doesn't like tea.","He not like tea."], 2],
+    ["The opposite of 'Ancient' is:", ["Old","Modern","Historic","Antique"], 1],
+    ["Choose the correct preposition: 'The cat is ___ the table.'", ["On","In","At","By"], 0],
+    ["Identify the verb in: 'She quickly finished her homework.'", ["Quickly","Finished","Homework","Her"], 1],
+    ["Choose the correct comparative form of 'good':", ["Gooder","Better","More good","Best"], 1],
+    ["Which of these is a collective noun?", ["Team","Run","Quick","Happily"], 0],
+    ["Identify the correctly punctuated sentence:", ["Whats your name", "What's your name?", "Whats your name?", "What's your, name?"], 1],
+    ["The synonym of 'Begin' is:", ["End","Stop","Commence","Pause"], 2],
+    ["Choose the correct indirect speech: He said, 'I am tired.'", ["He said that he is tired.","He said that he was tired.","He says that he was tired.","He said I am tired."], 1],
+    ["Identify the adverb in: 'She sings beautifully.'", ["She","Sings","Beautifully","None"], 2],
+    ["The antonym of 'Generous' is:", ["Kind","Stingy","Polite","Helpful"], 1],
+    ["Which is the correct plural of 'Mouse' (animal)?", ["Mouses","Mice","Mices","Mouse"], 1],
+    ["Choose the word closest in meaning to 'Rapid':", ["Slow","Fast","Steady","Calm"], 1],
+    ["Identify the conjunction in: 'I like tea but not coffee.'", ["Like","But","Not","Tea"], 1]
+  ],
+  Computer: [
+    ["What does 'CPU' stand for?", ["Central Process Unit","Central Processing Unit","Computer Personal Unit","Central Processor Utility"], 1],
+    ["Which of these is an input device?", ["Monitor","Printer","Keyboard","Speaker"], 2],
+    ["The brain of the computer is called the:", ["RAM","CPU","Hard disk","Motherboard"], 1],
+    ["'WWW' stands for:", ["World Wide Web","World Web Wide","Wide World Web","Web World Wide"], 0],
+    ["Which of these is an operating system?", ["MS Word","Windows","Photoshop","Excel"], 1],
+    ["1 Byte is equal to how many bits?", ["4","8","16","32"], 1],
+    ["Which device is used to print documents?", ["Scanner","Printer","Monitor","Mouse"], 1],
+    ["The full form of 'RAM' is:", ["Random Access Memory","Read Access Memory","Rapid Access Module","Random Action Memory"], 0],
+    ["Which company developed the Windows operating system?", ["Apple","Google","Microsoft","IBM"], 2],
+    ["A computer virus is a type of:", ["Hardware","Malicious software","Input device","Network cable"], 1],
+    ["Which of these is a programming language?", ["HTML","Python","HTTP","USB"], 1],
+    ["The full form of 'URL' is:", ["Uniform Resource Locator","Universal Resource Link","United Resource Locator","Uniform Reference Link"], 0],
+    ["Which storage device has no moving parts?", ["HDD","SSD","Floppy disk","CD-ROM"], 1],
+    ["The full form of 'LAN' is:", ["Local Area Network","Large Area Network","Local Access Node","Linked Area Network"], 0],
+    ["Which of these is a search engine?", ["Windows","Google","Linux","MS Excel"], 1]
+  ]
+};
+
+const SECTION_CONFIG = [
+  {name:"Physics", count:25},
+  {name:"Chemistry", count:25},
+  {name:"Maths", count:25},
+  {name:"English", count:15},
+  {name:"Computer", count:10}
+];
+const TOTAL = SECTION_CONFIG.reduce((s,c)=>s+c.count,0); // 100
+
+/* ============================================================
+   RANDOMIZATION — new set every retake
+   ============================================================ */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuestionSet(){
+  const sections = [];
+  SECTION_CONFIG.forEach(cfg=>{
+    const pool = shuffle(POOL[cfg.name]);
+    const chosen = pool.slice(0, Math.min(cfg.count, pool.length));
+    // if pool smaller than required count, cycle through shuffled pool again to fill
+    while(chosen.length < cfg.count){
+      chosen.push(pool[chosen.length % pool.length]);
+    }
+    const qs = chosen.map((item, i)=>{
+      const [text, opts, correctIdx] = item;
+      // shuffle options, track new correct index
+      const optIdx = shuffle(opts.map((_,idx)=>idx));
+      const newOptions = optIdx.map(idx=>opts[idx]);
+      const newCorrect = optIdx.indexOf(correctIdx);
+      return { subject: cfg.name, text, options:newOptions, answer:newCorrect };
+    });
+    sections.push({name: cfg.name, qs});
+  });
+  return sections;
+}
+
+function generateSetLabel(){
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const l = letters[Math.floor(Math.random()*letters.length)];
+  const n = Math.floor(100 + Math.random()*900);
+  return `${l}-${n}`;
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let SECTIONS = buildQuestionSet();
+let ALL_QUESTIONS = SECTIONS.flatMap(s=>s.qs);
+let setLabel = generateSetLabel();
+
+let current = 0;
+let userAnswers = new Array(TOTAL).fill(null);
+let timeLeft = 2*60*60; // 2 hours
+let timerInterval = null;
+let submitted = false;
+
+document.getElementById('setLabel').textContent = setLabel;
+
+const screens = {
+  cover: document.getElementById('cover'),
+  exam: document.getElementById('exam'),
+  result: document.getElementById('result'),
+  reviewScreen: document.getElementById('reviewScreen')
+};
+function showScreen(name){
+  Object.values(screens).forEach(s=>s.classList.remove('active'));
+  screens[name].classList.add('active');
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+/* ============================================================
+   TIMER
+   ============================================================ */
+function formatTime(sec){
+  const h = Math.floor(sec/3600);
+  const m = Math.floor((sec%3600)/60);
+  const s = sec%60;
+  return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':');
+}
+function startTimer(){
+  const display = document.getElementById('timerDisplay');
+  display.textContent = formatTime(timeLeft);
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    display.textContent = formatTime(timeLeft);
+    if(timeLeft <= 300){ display.classList.add('low'); }
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      finishTest(true);
+    }
+  }, 1000);
+}
+
+/* ============================================================
+   RENDER QUESTION
+   ============================================================ */
+function renderQuestion(){
+  const q = ALL_QUESTIONS[current];
+  const holder = document.getElementById('qcardHolder');
+  const letters = ['A','B','C','D'];
+
+  holder.innerHTML = `
+    <div class="qcard">
+      <span class="subject-tag">${q.subject}</span>
+      <div class="qnum mono">Question ${current+1} of ${TOTAL}</div>
+      <p class="qtext">${q.text}</p>
+      <div class="options" id="optionsWrap">
+        ${q.options.map((opt,i)=>`
+          <div class="option ${userAnswers[current]===i ? 'selected':''}" data-idx="${i}" tabindex="0" role="button" aria-pressed="${userAnswers[current]===i}">
+            <span class="bubble">${letters[i]}</span>
+            <span class="otext">${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="navrow">
+        <button class="navbtn" id="prevBtn" ${current===0?'disabled':''}>← Previous</button>
+        <button class="navbtn primary" id="nextBtn">${current===TOTAL-1 ? 'Finish →' : 'Next →'}</button>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('#optionsWrap .option').forEach(el=>{
+    const select = ()=>{
+      const idx = parseInt(el.dataset.idx,10);
+      userAnswers[current] = idx;
+      renderQuestion();
+      renderOMR();
+    };
+    el.addEventListener('click', select);
+    el.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); select(); } });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', ()=>{
+    if(current>0){ current--; renderQuestion(); renderOMR(); }
+  });
+  document.getElementById('nextBtn').addEventListener('click', ()=>{
+    if(current<TOTAL-1){ current++; renderQuestion(); renderOMR(); }
+    else { confirmSubmit(); }
+  });
+}
+
+/* ============================================================
+   RENDER OMR TRACKER
+   ============================================================ */
+function renderOMR(){
+  const answeredCount = userAnswers.filter(a=>a!==null).length;
+  document.getElementById('progressLine').textContent = `${answeredCount} / ${TOTAL} answered`;
+
+  let offset = 0;
+  const html = SECTIONS.map(sec=>{
+    const startIdx = offset;
+    offset += sec.qs.length;
+    const buttons = sec.qs.map((q,i)=>{
+      const globalIdx = startIdx + i;
+      const answered = userAnswers[globalIdx] !== null;
+      const isCurrent = globalIdx === current;
+      return `<button class="gridbtn ${answered?'answered':''} ${isCurrent?'current':''}" data-goto="${globalIdx}" aria-label="Question ${globalIdx+1}, ${sec.name}, ${answered?'answered':'not answered'}">${globalIdx+1}</button>`;
+    }).join('');
+    return `<div class="subject-block"><div class="stitle">${sec.name} · ${sec.qs.length}</div><div class="gridwrap">${buttons}</div></div>`;
+  }).join('');
+
+  document.getElementById('omrSections').innerHTML = html;
+  document.querySelectorAll('.gridbtn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      current = parseInt(btn.dataset.goto,10);
+      renderQuestion();
+      renderOMR();
+    });
+  });
+}
+
+/* ============================================================
+   SUBMIT / SCORING
+   ============================================================ */
+function confirmSubmit(){
+  const answeredCount = userAnswers.filter(a=>a!==null).length;
+  const remaining = TOTAL - answeredCount;
+  const msg = remaining > 0
+    ? `You have ${remaining} unanswered question(s). There's no negative marking — submit anyway?`
+    : `Submit the test now? This cannot be undone.`;
+  if(window.confirm(msg)){
+    finishTest(false);
+  }
+}
+
+function finishTest(autoSubmitted){
+  if(submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+  buildScorecard(autoSubmitted);
+  showScreen('result');
+}
+
+function buildScorecard(autoSubmitted){
+  let totalScore = 0;
+  let offset = 0;
+  const rows = [];
+
+  SECTIONS.forEach(sec=>{
+    let correct=0, attempted=0;
+    sec.qs.forEach((q,i)=>{
+      const globalIdx = offset+i;
+      const ans = userAnswers[globalIdx];
+      if(ans !== null){
+        attempted++;
+        if(ans === q.answer){ correct++; }
+      }
+    });
+    offset += sec.qs.length;
+    totalScore += correct;
+    const accuracy = attempted>0 ? Math.round((correct/attempted)*100) : 0;
+    rows.push({name:sec.name, correct, attempted, total: sec.qs.length, accuracy});
+  });
+
+  document.getElementById('scoreVal').textContent = totalScore;
+  document.getElementById('setLabelResult').textContent = setLabel;
+
+  const passed = totalScore >= 35;
+  const pillEl = document.getElementById('passPill');
+  pillEl.textContent = passed ? 'PASS' : 'NOT YET — BELOW 35';
+  pillEl.className = 'pass-pill ' + (passed ? 'pass' : 'fail');
+
+  let verdict = autoSubmitted ? "⏱ Time's up — test auto-submitted. " : '';
+  if(totalScore>=70) verdict += "Strong score — well clear of typical cutoffs for competitive colleges.";
+  else if(totalScore>=50) verdict += "Comfortably above the pass mark — keep sharpening weaker subjects.";
+  else if(totalScore>=35) verdict += "You've crossed the pass mark — but aim higher for better college options.";
+  else verdict += "Below the 35-mark pass line this time — review the subject breakdown and retake with a new set.";
+  document.getElementById('verdictText').textContent = verdict;
+
+  document.getElementById('breakupBody').innerHTML = rows.map(r=>`
+    <tr>
+      <td>${r.name}</td>
+      <td class="num">${r.correct}/${r.total}</td>
+      <td class="num">${r.attempted}</td>
+      <td class="num">${r.correct}</td>
+      <td><div class="bar-bg"><div class="bar-fill" style="width:${r.accuracy}%"></div></div></td>
+    </tr>
+  `).join('');
+}
+
+/* ============================================================
+   REVIEW SCREEN
+   ============================================================ */
+function buildReview(){
+  const letters=['A','B','C','D'];
+  const html = ALL_QUESTIONS.map((q,idx)=>{
+    const userIdx = userAnswers[idx];
+    let tag = `<span class="review-tag skipped">SKIPPED</span>`;
+    if(userIdx !== null){
+      tag = userIdx === q.answer
+        ? `<span class="review-tag correct">CORRECT</span>`
+        : `<span class="review-tag wrong">INCORRECT</span>`;
+    }
+    const optsHtml = q.options.map((opt,i)=>{
+      let cls = 'option';
+      if(i === q.answer) cls += ' correct';
+      else if(i === userIdx) cls += ' wrong-pick';
+      return `<div class="${cls}"><span class="bubble">${letters[i]}</span><span class="otext">${opt}</span></div>`;
+    }).join('');
+    return `
+      <div class="qcard review">
+        <span class="subject-tag">${q.subject}</span>
+        <div class="qnum mono">Question ${idx+1} of ${TOTAL} ${tag}</div>
+        <p class="qtext">${q.text}</p>
+        <div class="options">${optsHtml}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('review-list').innerHTML = `
+    <div class="review-nav">
+      <h2 class="mono">Answer Review — Set ${setLabel}</h2>
+      <button id="backToScoreBtn">← Back to Scorecard</button>
+    </div>
+    ${html}
+  `;
+  document.getElementById('backToScoreBtn').addEventListener('click', ()=> showScreen('result'));
+}
+
+/* ============================================================
+   RESET FOR A FRESH RETAKE (new random set)
+   ============================================================ */
+function resetForRetake(){
+  SECTIONS = buildQuestionSet();
+  ALL_QUESTIONS = SECTIONS.flatMap(s=>s.qs);
+  setLabel = generateSetLabel();
+  current = 0;
+  userAnswers = new Array(TOTAL).fill(null);
+  timeLeft = 2*60*60;
+  submitted = false;
+  clearInterval(timerInterval);
+  document.getElementById('setLabel').textContent = setLabel;
+  document.getElementById('setBadge').textContent = 'SET ' + setLabel;
+  document.getElementById('timerDisplay').classList.remove('low');
+  showScreen('cover');
+}
+
+/* ============================================================
+   WIRE UP TOP-LEVEL BUTTONS
+   ============================================================ */
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  document.getElementById('setBadge').textContent = 'SET ' + setLabel;
+  showScreen('exam');
+  renderQuestion();
+  renderOMR();
+  startTimer();
+});
+document.getElementById('submitBtn').addEventListener('click', confirmSubmit);
+document.getElementById('reviewBtn').addEventListener('click', ()=>{
+  buildReview();
+  showScreen('reviewScreen');
+});
+document.getElementById('restartBtn').addEventListener('click', resetForRetake);
+
+window.addEventListener('beforeunload', function(e){
+  if(screens.exam.classList.contains('active') && !submitted){
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+})();
+</script>
+</body>
+</html>
